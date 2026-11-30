@@ -61,3 +61,7 @@ exclude:
   - README.md
   - SECURITY.md
   - LICENSE
+
+sass:
+  style: compressed
+  sourcemap: never

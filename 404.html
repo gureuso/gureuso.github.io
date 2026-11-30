@@ -5,18 +5,18 @@ permalink: /404.html
 sitemap: false
 ---
 <div class="container narrow stack">
-  <section class="window dialog">
-    {% include window-bar.html title="" %}
+  <section class="window dialog" role="alertdialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+    {% include window-bar.html title="오류" icon="error" %}
     <div class="dialog-body">
-      <img src="{{ site.logo | relative_url }}" alt="" width="72" height="72">
+      <span class="dlg-icon">{% include icon.html name='error' %}</span>
       <div>
-        <h1>페이지를 찾을 수 없습니다.</h1>
-        <p>주소가 바뀌었거나 삭제된 글일 수 있습니다. (오류 코드 404)</p>
-        <div class="dialog-actions">
-          <button type="button" class="mac-btn" data-search-open>글 검색</button>
-          <a class="mac-btn primary" href="{{ '/' | relative_url }}">홈으로</a>
-        </div>
+        <h1 id="dlg-title">페이지를 찾을 수 없습니다.</h1>
+        <p id="dlg-desc">주소가 바뀌었거나 삭제된 글일 수 있습니다. (오류 코드 404)</p>
       </div>
+    </div>
+    <div class="dlg-buttons">
+      <a class="btn default" href="{{ '/' | relative_url }}">확인</a>
+      <button type="button" class="btn" data-search-open>찾기(F)...</button>
     </div>
   </section>
 </div>

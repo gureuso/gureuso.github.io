@@ -3,7 +3,7 @@ layout: post
 title: "영화 예매 사이트 개발하기 part 1"
 date: 2019-01-11 13:30:30 +0900
 author: "구르소"
-thumbnail: "/assets/images/create-the-cinema-homepage-part-1/01.png"
+thumbnail: "/assets/images/create-the-cinema-homepage-part-1/01.webp"
 categories: ["project"]
 tags: ["aws", "flask", "bootstrap4"]
 comments: true
@@ -40,11 +40,11 @@ Flask는 더 사용하기 쉽게 만든 [gureuso/flask](https://github.com/gureu
 - theaters -> 극장
 - theater_tickets -> 예매한좌석
 
-![create-the-cinema-homepage-part-1-01](/assets/images/create-the-cinema-homepage-part-1/01.png)
+![create-the-cinema-homepage-part-1-01](/assets/images/create-the-cinema-homepage-part-1/01.webp)
 
 `/v1/signin` 구글 로그인을 추가해봤다. access_token을 받아오는 방식도 있었지만, 프로필 정보만 필요했기 때문에 id_token을 얻어오는 방식을 사용했다.
 
-![create-the-cinema-homepage-part-1-02](/assets/images/create-the-cinema-homepage-part-1/02.png)
+![create-the-cinema-homepage-part-1-02](/assets/images/create-the-cinema-homepage-part-1/02.webp)
 
 `/v1/signup` 몇세 이상 관람가가 있어 회원가입 폼에 나이도 추가했다.
 
@@ -65,9 +65,9 @@ Flask는 더 사용하기 쉽게 만든 [gureuso/flask](https://github.com/gureu
 
 `/v1/theater/<theater_id>/showtime/<showtime_id>` 좌석예매 같은 경우에는 상영시간 동안 극장 하나에 해당 좌석은 하나만 있어야 한다는 특징을 반영했다. `theater_tickets`에는 theater_id와 showtime_id를 가지게 된다. 덕분에 중복방지 코드를 작성하기가 한결 편해졌다.
 
-![create-the-cinema-homepage-part-1-07](/assets/images/create-the-cinema-homepage-part-1/07.png)
+![create-the-cinema-homepage-part-1-07](/assets/images/create-the-cinema-homepage-part-1/07.webp)
 
-![create-the-cinema-homepage-part-1-08](/assets/images/create-the-cinema-homepage-part-1/08.png)
+![create-the-cinema-homepage-part-1-08](/assets/images/create-the-cinema-homepage-part-1/08.webp)
 
 이미 예매한 자리는 빨간색으로 구분을 줘서 사용하기 쉽게 만들었다.
 

@@ -13,7 +13,7 @@
   <div class="related-grid">
     {%- for post in related -%}
     <a class="related-item" href="{{ post.url | relative_url }}">
-      <div class="related-thumb">{% if post.thumbnail %}<img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">{% endif %}</div>
+      <div class="related-thumb">{% if post.thumbnail %}<img src="{{ post | thumb_url | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}</div>
       <strong>{{ post.title }}</strong>
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
     </a>

@@ -1,13 +1,26 @@
 <footer class="site-footer">
-  <nav class="dock" aria-label="바로가기">
-    <a class="dock-item" href="{{ '/' | relative_url }}" data-label="홈"><span class="dock-icon di-home">{% include icon.html name='home' %}</span></a>
-    <a class="dock-item" href="{{ '/about/' | relative_url }}" data-label="소개"><span class="dock-icon di-about"><img src="{{ site.logo | relative_url }}" alt="" width="48" height="48"></span></a>
-    <button type="button" class="dock-item" data-search-open data-label="검색"><span class="dock-icon di-search">{% include icon.html name='search' %}</span></button>
-    <a class="dock-item" href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener" data-label="GitHub"><span class="dock-icon di-github">{% include icon.html name='github' %}</span></a>
-    <a class="dock-item" href="{{ '/rss/' | relative_url }}" data-label="RSS"><span class="dock-icon di-rss">{% include icon.html name='rss' %}</span></a>
-    <span class="dock-sep" aria-hidden="true"></span>
-    <button type="button" class="dock-item" data-to-top data-label="맨 위로"><span class="dock-icon di-top">{% include icon.html name='arrow-up' %}</span></button>
-  </nav>
   <p class="copyright">© <span data-year>{{ site.time | date: '%Y' }}</span> {{ site.author }}. All rights reserved.</p>
   <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
+  <div class="taskbar">
+    <button type="button" class="start-btn" data-start aria-expanded="false" aria-controls="start-menu"><img src="{{ site.logo | relative_url }}" alt="" width="16" height="16">시작</button>
+    <a class="task-btn" href="{{ page.url | relative_url }}" aria-current="page">{% if page.layout == 'post' %}{% include icon.html name='doc' %}{% else %}{% include icon.html name='folder' %}{% endif %}<span>{{ page.title | default: site.title }}</span></a>
+    <div class="tray">
+      <button type="button" class="tray-btn" data-search-open aria-label="찾기 (Ctrl+K)">{% include icon.html name='search' %}</button>
+      <span class="tray-ico" aria-hidden="true">{% include icon.html name='volume' %}</span>
+      <time class="clock" data-clock></time>
+    </div>
+    <div class="start-menu" id="start-menu" hidden>
+      <div class="start-side" aria-hidden="true"><span>DevMaker<b>95</b></span></div>
+      <ul>
+        <li><a href="{{ '/' | relative_url }}">{% include icon.html name='folder' %}<span><u>글</u> 목록</span></a></li>
+        <li><a href="{{ '/about/' | relative_url }}"><img src="{{ site.logo | relative_url }}" alt="" width="32" height="32"><span><u>소</u>개</span></a></li>
+        <li><button type="button" data-search-open>{% include icon.html name='search' %}<span><u>찾</u>기...</span></button></li>
+        <li class="start-sep" role="separator"></li>
+        <li><a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">{% include icon.html name='github' %}<span>GitHub</span></a></li>
+        <li><a href="{{ '/rss/' | relative_url }}">{% include icon.html name='rss' %}<span>RSS 구독</span></a></li>
+        <li class="start-sep" role="separator"></li>
+        <li><button type="button" data-to-top>{% include icon.html name='arrow-up' %}<span>맨 위로</span></button></li>
+      </ul>
+    </div>
+  </div>
 </footer>

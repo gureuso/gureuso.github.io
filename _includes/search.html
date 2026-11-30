@@ -1,11 +1,16 @@
 <div class="search" id="search" hidden>
   <div class="search-backdrop" data-search-close></div>
-  <div class="search-panel" role="dialog" aria-modal="true" aria-label="글 검색">
-    <div class="search-field">
-      {% include icon.html name='search' %}
-      <input type="search" id="search-input" placeholder="글 검색" autocomplete="off">
-      <kbd data-search-close>esc</kbd>
+  <div class="search-panel window" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="win-bar">
+      <span class="win-icon" aria-hidden="true">{% include icon.html name='search' %}</span>
+      <span class="win-title" id="search-title">찾기: 모든 글</span>
+      <span class="win-controls"><button type="button" class="wc-close" data-search-close aria-label="닫기"></button></span>
     </div>
-    <ul class="search-results" id="search-results"></ul>
+    <div class="win-pad">
+      <label class="search-field" for="search-input"><span>찾을 내용(<u>N</u>):</span>
+        <input type="search" id="search-input" placeholder="제목, 태그, 내용" autocomplete="off">
+      </label>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
   </div>
 </div>

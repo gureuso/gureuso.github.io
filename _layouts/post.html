@@ -6,9 +6,8 @@ layout: default
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <div class="container narrow stack">
   <article class="window post">
-    {%- capture file_title -%}{{ page.slug }}.md{%- endcapture -%}
-    {%- capture read_time -%}{{ minutes }}분 읽기{%- endcapture -%}
-    {% include window-bar.html title=file_title right=read_time %}
+    {%- capture file_title -%}{{ page.slug }}.md - 메모장{%- endcapture -%}
+    {% include window-bar.html title=file_title %}
     <div class="win-body">
       <header class="post-head">
         <div class="post-meta">
@@ -34,6 +33,7 @@ layout: default
       </ul>
       {%- endif %}
     </div>
+    <div class="win-status"><span>{{ minutes }}분 읽기</span><span>{{ page.date | date: '%Y-%m-%d' }}</span></div>
   </article>
 
   <nav class="post-nav" aria-label="이전/다음 글">

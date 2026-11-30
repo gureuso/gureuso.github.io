@@ -3,7 +3,7 @@ layout: post
 title: "프리랜서로 살아남기 part 1"
 date: 2021-01-16 16:00:49 +0900
 author: "구르소"
-thumbnail: "/assets/images/how-to-survive-as-a-freelancer-part-1/01.png"
+thumbnail: "/assets/images/how-to-survive-as-a-freelancer-part-1/01.webp"
 categories: ["freelancer"]
 tags: ["프리랜서", "개발자"]
 comments: true
@@ -27,7 +27,7 @@ comments: true
 
 ## 2. 가격설정
 
-![freelancer-part-1-01](/assets/images/how-to-survive-as-a-freelancer-part-1/01.png)
+![freelancer-part-1-01](/assets/images/how-to-survive-as-a-freelancer-part-1/01.webp)
 
 사실 가격 설정은 실패한 부분이 조금 있다. 싸다고 생각해서 온 사용자들이 문의를 하면 결국 가격 때문에 돌아가는 경우가 있었기 때문이다.
 조만간 가격은 수정할 생각이다. 하지만 동시에 3건까지 맡을 정도록 니즈는 확실했다는 것을 말해주고 싶다.
@@ -44,7 +44,7 @@ comments: true
 
 ![freelancer-part-1-03](/assets/images/how-to-survive-as-a-freelancer-part-1/03.webp)
 
-![freelancer-part-1-04](/assets/images/how-to-survive-as-a-freelancer-part-1/04.png)
+![freelancer-part-1-04](/assets/images/how-to-survive-as-a-freelancer-part-1/04.webp)
 
 ![freelancer-part-1-05](/assets/images/how-to-survive-as-a-freelancer-part-1/05.webp)
 

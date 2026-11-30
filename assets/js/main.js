@@ -1,27 +1,47 @@
 (function () {
   'use strict';
 
-  /* ---------- 메뉴 막대 시계 ---------- */
+  /* ---------- 작업 표시줄 시계 ---------- */
   var clock = document.querySelector('[data-clock]');
   if (clock && window.Intl) {
-    var fmtFull = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    var fmtTime = new Intl.DateTimeFormat('ko-KR', { hour: 'numeric', minute: '2-digit' });
+    var fmtDate = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'full' });
     var tick = function () {
       var now = new Date();
-      clock.textContent = fmtFull.format(now);
+      clock.textContent = fmtTime.format(now);
+      clock.title = fmtDate.format(now);
       clock.setAttribute('datetime', now.toISOString());
     };
     tick();
     setInterval(tick, 15000);
   }
 
-  /* ---------- 코드 블록: 터미널 창 제목 막대 + 복사 버튼 ---------- */
+  /* ---------- 시작 메뉴 ---------- */
+  var startBtn = document.querySelector('[data-start]');
+  var startMenu = document.getElementById('start-menu');
+  function setStart(open) {
+    if (!startBtn || !startMenu) return;
+    startMenu.hidden = !open;
+    startBtn.setAttribute('aria-expanded', String(open));
+  }
+  if (startBtn && startMenu) {
+    startBtn.addEventListener('click', function (e) { e.stopPropagation(); setStart(startMenu.hidden); });
+    startMenu.addEventListener('click', function (e) { if (e.target.closest('a, button')) setStart(false); });
+    document.addEventListener('click', function (e) { if (!startMenu.hidden && !startMenu.contains(e.target)) setStart(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !startMenu.hidden) { setStart(false); startBtn.focus(); }
+    });
+  }
+
+  /* ---------- 코드 블록: MS-DOS 프롬프트 창 + 복사 버튼 ---------- */
+  var DOS_ICON = '<svg width="16" height="16" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><rect x="2.5" y="4.5" width="27" height="23" fill="#000" stroke="#c0c0c0"/><rect x="3" y="5" width="26" height="4" fill="#000080"/><path d="M6 14l4 3-4 3" fill="none" stroke="#c0c0c0" stroke-width="2"/><rect x="12" y="19" width="8" height="2" fill="#c0c0c0"/></svg>';
   document.querySelectorAll('.prose div.highlighter-rouge').forEach(function (block) {
     var m = block.className.match(/language-([\w+-]+)/);
     var lang = m && m[1] !== 'plaintext' ? m[1] : '';
     var bar = document.createElement('div');
-    bar.className = 'code-bar';
-    bar.innerHTML = '<span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang"></span>';
-    bar.querySelector('.code-lang').textContent = lang || 'terminal';
+    bar.className = 'win-bar code-bar';
+    bar.innerHTML = '<span class="win-icon">' + DOS_ICON + '</span><span class="win-title"></span><span class="win-controls" aria-hidden="true"><i class="wc-min"></i><i class="wc-max"></i><i class="wc-close"></i></span>';
+    bar.querySelector('.win-title').textContent = 'MS-DOS 프롬프트' + (lang ? ' - ' + lang : '');
     if (navigator.clipboard) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -34,29 +54,18 @@
           setTimeout(function () { btn.textContent = '복사'; }, 1500);
         });
       });
-      bar.appendChild(btn);
+      bar.insertBefore(btn, bar.querySelector('.win-controls'));
     }
     block.insertBefore(bar, block.firstChild);
   });
 
   /* ---------- 스크롤: 읽기 진행률 + 맨 위로 ---------- */
   var bar = document.querySelector('.reading-progress span');
-  var dock = document.querySelector('.dock');
-  var lastY = window.scrollY;
   var ticking = false;
   function onScroll() {
     var y = window.scrollY;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
-
-    // Dock: 내릴 때 숨김, 올릴 때·맨 위·맨 아래에서 표시
-    if (dock) {
-      var dy = y - lastY;
-      var atEdge = y < 80 || y >= max - 40;
-      if (atEdge || dy < -4 || dock.contains(document.activeElement)) dock.classList.remove('is-hidden');
-      else if (dy > 4) dock.classList.add('is-hidden');
-      if (Math.abs(dy) > 4 || atEdge) lastY = y;
-    }
     ticking = false;
   }
   window.addEventListener('scroll', function () {

@@ -3,7 +3,8 @@ layout: default
 ---
 <div class="container narrow stack">
   <article class="window page">
-    {% include window-bar.html title=page.title %}
+    {%- capture page_title -%}{{ page.title }} - 워드패드{%- endcapture -%}
+    {% include window-bar.html title=page_title %}
     <div class="win-body">
       <header class="page-head">
         <h1 class="page-title">{{ page.title }}</h1>

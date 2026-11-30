@@ -1,5 +1,6 @@
+{%- assign wi = include.icon | default: 'doc' -%}
 <div class="win-bar">
-  <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="win-icon" aria-hidden="true">{% include icon.html name=wi %}</span>
   <span class="win-title">{{ include.title }}</span>
-  {%- if include.right %}<span class="win-right">{{ include.right }}</span>{% endif %}
+  <span class="win-controls" aria-hidden="true"><i class="wc-min"></i><i class="wc-max"></i><i class="wc-close"></i></span>
 </div>
