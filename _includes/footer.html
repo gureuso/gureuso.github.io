@@ -3,7 +3,7 @@
   <script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
   <div class="taskbar">
     <button type="button" class="start-btn" data-start aria-expanded="false" aria-controls="start-menu"><img src="{{ site.logo | relative_url }}" alt="" width="16" height="16">시작</button>
-    <a class="task-btn" href="{{ page.url | relative_url }}" aria-current="page">{% if page.layout == 'post' %}{% include icon.html name='doc' %}{% else %}{% include icon.html name='folder' %}{% endif %}<span>{{ page.title | default: site.title }}</span></a>
+    <button type="button" class="task-btn" data-task aria-pressed="true" aria-controls="main" title="창 최소화 / 복원">{% if page.layout == 'post' %}{% include icon.html name='doc' %}{% else %}{% include icon.html name='folder' %}{% endif %}<span>{{ page.title | default: site.title }}</span></button>
     <div class="tray">
       <button type="button" class="tray-btn" data-search-open aria-label="찾기 (Ctrl+K)">{% include icon.html name='search' %}</button>
       <span class="tray-ico" aria-hidden="true">{% include icon.html name='volume' %}</span>
