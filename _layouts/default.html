@@ -5,6 +5,7 @@
     {% include google_analytics.html %}
   </head>
   <body>
+    <script>try { if (localStorage.getItem('win-max') === '1') document.body.classList.add('is-maximized'); } catch (e) {}</script>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     {% include header.html %}
     <main id="main" class="site-main">

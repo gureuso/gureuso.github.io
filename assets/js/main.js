@@ -33,7 +33,8 @@
     });
   }
 
-  /* ---------- 작업 표시줄 버튼: 창 최소화 / 복원 ---------- */
+  /* ---------- 창 관리: 최소화 · 최대화 · 닫기 ---------- */
+  var body = document.body;
   var taskBtn = document.querySelector('[data-task]');
   var main = document.getElementById('main');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,29 +42,63 @@
     { transform: 'none', opacity: 1 },
     { transform: 'translate(-35%, 45vh) scale(.08)', opacity: 0 }
   ];
-  function setMinimized(min) {
-    if (!taskBtn || !main) return;
-    var anim = !reduceMotion && main.animate;
-    taskBtn.setAttribute('aria-pressed', String(!min));
-    if (min) {
-      // 애니메이션이 끝난 뒤 숨김 (그 사이 복원을 눌렀으면 무시)
-      var done = function () { if (taskBtn.getAttribute('aria-pressed') === 'false') document.body.classList.add('is-minimized'); };
-      if (anim) {
-        main.animate(MIN_FRAMES, { duration: 180, easing: 'ease-in' });
-        setTimeout(done, 170);
-      } else done();
-    } else {
-      document.body.classList.remove('is-minimized');
-      if (anim) main.animate(MIN_FRAMES.slice().reverse(), { duration: 180, easing: 'ease-out' });
-    }
+  function canAnimate() { return !reduceMotion && main && main.animate; }
+
+  function minimize() {
+    if (!main || body.classList.contains('is-closed')) return;
+    if (taskBtn) taskBtn.setAttribute('aria-pressed', 'false');
+    // 애니메이션이 끝난 뒤 숨김 (그 사이 복원했으면 무시)
+    var done = function () { if (!taskBtn || taskBtn.getAttribute('aria-pressed') === 'false') body.classList.add('is-minimized'); };
+    if (canAnimate()) { main.animate(MIN_FRAMES, { duration: 180, easing: 'ease-in' }); setTimeout(done, 170); }
+    else done();
   }
-  if (taskBtn && main) {
-    taskBtn.addEventListener('click', function () {
-      setMinimized(taskBtn.getAttribute('aria-pressed') === 'true');
+  function restore() {
+    var wasHidden = body.classList.contains('is-minimized') || body.classList.contains('is-closed');
+    body.classList.remove('is-minimized', 'is-closed');
+    if (taskBtn) { taskBtn.hidden = false; taskBtn.setAttribute('aria-pressed', 'true'); }
+    if (wasHidden && canAnimate()) main.animate(MIN_FRAMES.slice().reverse(), { duration: 180, easing: 'ease-out' });
+  }
+  function closeWin() {
+    body.classList.remove('is-minimized');
+    body.classList.add('is-closed');
+    if (taskBtn) { taskBtn.hidden = true; taskBtn.setAttribute('aria-pressed', 'false'); }
+  }
+  function syncMaxLabels() {
+    var on = body.classList.contains('is-maximized');
+    document.querySelectorAll('[data-win="max"]').forEach(function (b) { b.setAttribute('aria-label', on ? '이전 크기로' : '최대화'); });
+  }
+  function toggleMax() {
+    var on = body.classList.toggle('is-maximized');
+    try { localStorage.setItem('win-max', on ? '1' : '0'); } catch (e) {}
+    syncMaxLabels();
+  }
+  syncMaxLabels();
+
+  if (main) {
+    if (taskBtn) taskBtn.addEventListener('click', function () {
+      if (taskBtn.getAttribute('aria-pressed') === 'true') minimize(); else restore();
     });
-    // 창 제목 표시줄의 최소화(_) 버튼도 같은 동작
-    document.querySelectorAll('.window > .win-bar .wc-min').forEach(function (b) {
-      b.addEventListener('click', function () { setMinimized(true); });
+    document.querySelectorAll('.window > .win-bar').forEach(function (bar) {
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-win]');
+        if (!b) return;
+        var act = b.getAttribute('data-win');
+        if (act === 'min') minimize();
+        else if (act === 'max') toggleMax();
+        else if (act === 'close') closeWin();
+      });
+      // 제목 표시줄 더블클릭 = 최대화 / 이전 크기로
+      bar.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) toggleMax(); });
+    });
+    // 바탕 화면 아이콘·시작 메뉴에서 지금 페이지를 열면 새로고침 없이 창 복구
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('.desktop-icons a, .start-menu a');
+      if (!a || a.origin !== location.origin) return;
+      var here = a.pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '');
+      if (here && (body.classList.contains('is-minimized') || body.classList.contains('is-closed'))) {
+        e.preventDefault();
+        restore();
+      }
     });
   }
 

@@ -344,6 +344,7 @@ a.page-num:active, a.page-step:active, .page-num.current { box-shadow: var(--pre
 .task-btn { flex: 0 1 200px; min-width: 0; justify-content: flex-start; box-shadow: var(--pressed); font-weight: 700; background: repeating-conic-gradient(var(--face) 0 25%, var(--hi) 0 50%) 0 0 / 2px 2px; }
 .task-btn[aria-pressed="false"] { box-shadow: var(--button); background: var(--face); font-weight: 400; }
 .task-btn[aria-pressed="false"]:active { box-shadow: var(--pressed); }
+.task-btn[hidden] { display: none; }
 .task-btn svg { width: 16px; height: 16px; flex: none; }
 .task-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tray { margin-left: auto; display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 4px; box-shadow: var(--shallow); }
@@ -364,18 +365,32 @@ a.page-num:active, a.page-step:active, .page-num.current { box-shadow: var(--pre
 .start-menu li > a > svg:not([shape-rendering]), .start-menu li > button > svg { padding: 3px; }
 .start-sep { height: 2px; margin: 3px 2px; box-shadow: inset 0 1px var(--shadow), inset 0 -1px var(--hi); }
 
-/* ---------- 창 최소화 (바탕 화면 보기) ---------- */
-body.is-minimized .site-main, body.is-minimized .reading-progress { display: none; }
-body.is-minimized .site-footer { margin-top: auto; }
-.window .win-bar:not(.code-bar) .wc-min { cursor: pointer; }
-.window .win-bar:not(.code-bar) .wc-min:active { box-shadow: var(--pressed); }
+/* ---------- 창 최소화 · 최대화 · 닫기 ---------- */
+body.is-minimized .site-main, body.is-minimized .reading-progress,
+body.is-closed .site-main, body.is-closed .reading-progress { display: none; }
+body.is-minimized .site-footer, body.is-closed .site-footer { margin-top: auto; }
+.window > .win-bar .win-controls button { cursor: pointer; }
+.window > .win-bar .win-controls button:active { box-shadow: var(--pressed); }
+.window > .win-bar .win-controls button:active::before, .window > .win-bar .win-controls button:active::after { margin: 1px 0 0 1px; }
+.window > .win-bar .win-controls button:focus-visible { outline: 1px dotted #000; outline-offset: -3px; }
+
+/* 최대화: 화면 가득 */
+body.is-maximized .container { max-width: none; padding: 0; }
+body.is-maximized .stack { padding-top: 0; gap: 2px; }
+body.is-maximized .site-main { padding-bottom: 0; }
+body.is-maximized .desktop-icons { display: none; }
+body.is-maximized .window.dialog { margin: 0; max-width: none; }
+body.is-maximized .win-body { padding-left: max(44px, calc((100% - 900px) / 2)); padding-right: max(44px, calc((100% - 900px) / 2)); }
+/* 최대화 상태의 버튼 모양: 이전 크기로 */
+body.is-maximized .wc-max::before { left: 5px; top: 1px; width: 7px; height: 6px; border-top-width: 2px; }
+body.is-maximized .wc-max::after { content: ""; left: 2px; top: 4px; width: 7px; height: 6px; border: 1px solid #000; border-top-width: 2px; background: var(--face); }
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1100px) {
   .desktop-icons { display: none; }
 }
 @media (max-width: 1100px) {
-  body.is-minimized .desktop-icons { display: flex; }
+  body.is-minimized .desktop-icons, body.is-closed .desktop-icons { display: flex; }
 }
 @media (max-width: 720px) {
   .container { padding: 0 8px; }
