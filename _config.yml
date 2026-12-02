@@ -2,7 +2,9 @@ title: 데브메이커 기술 블로그
 author: 구르소
 email: alex@devmaker.kr
 description: >
-  If really love what you do, then the rest follows
+  직장인, 프리랜서로 일하며 배운 것들을 기록합니다.
+tagline: 데브메이커
+slogan: If really love what you do, then the rest follows
 baseurl: ""
 url: "https://tech.devmaker.kr"
 lang: ko_KR
@@ -28,6 +30,21 @@ paginate_path: "/pages/:num/"
 asset_url: /assets
 logo: /assets/images/profile.jpg
 
+# SEO (jekyll-seo-tag)
+social:
+  name: 윤정현
+  links:
+    - https://github.com/gureuso
+    - https://www.linkedin.com/in/gureuso/
+    - https://devmaker.kr/teacher
+twitter:
+  card: summary_large_image
+seo_paginator_message: "%<current>s / %<total>s 페이지 | "
+# 검색엔진 소유 확인 코드: Search Console·네이버 서치어드바이저에서 발급받아 주석 해제 후 입력
+# webmaster_verifications:
+#   google: XXXXXXXX
+# naver_site_verification: XXXXXXXX
+
 github:
   username: gureuso
 
@@ -51,6 +68,10 @@ defaults:
       layout: post
       author: 구르소
       comments: true
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/profile.jpg
 
 exclude:
   - Gemfile

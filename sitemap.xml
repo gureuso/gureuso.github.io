@@ -3,29 +3,23 @@ layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
-        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {% for post in site.posts %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>{{ site.url }}{{ site.baseurl }}{{ post.url }}</loc>
-    {% if post.date %}
-    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
-    {% endif %}
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>{{ site.url }}{{ site.baseurl }}/</loc>
+    <lastmod>{{ site.posts.first.date | date_to_xmlschema }}</lastmod>
   </url>
-  {% endfor %}
-  {% for page in site.pages %}
-  {% if page.sitemap %}
+  {%- for page in site.html_pages %}
+  {%- if page.sitemap == false or page.url == '/' or page.url contains '/pages/' %}{% continue %}{% endif %}
   <url>
     <loc>{{ site.url }}{{ site.baseurl }}{{ page.url }}</loc>
-    {% if page.date %}
-    <lastmod>{{ page.date | date_to_xmlschema }}</lastmod>
-    {% endif %}
-    <changefreq>{{ sitemap.freq | default: 'monthly' }}</changefreq>
-    <priority>{{ sitemap.priority | default: '1.0' }}</priority>
+    <lastmod>{{ page.last_modified_at | default: site.time | date_to_xmlschema }}</lastmod>
   </url>
-  {% endif %}
-  {% endfor %}
+  {%- endfor %}
+  {%- for post in site.posts %}
+  {%- if post.sitemap == false %}{% continue %}{% endif %}
+  <url>
+    <loc>{{ site.url }}{{ site.baseurl }}{{ post.url }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endfor %}
 </urlset>

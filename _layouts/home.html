@@ -13,7 +13,7 @@ layout: default
           <dl class="sysprop-info">
             <dt>시스템:</dt>
             <dd><h1>{{ site.title }}</h1></dd>
-            <dd>{{ site.description }}</dd>
+            <dd>{{ site.slogan | default: site.description }}</dd>
             <dt>개발자:</dt><dd>윤정현 ({{ site.author }})</dd>
             <dt>주력:</dt><dd>Python · Typescript</dd>
             <dt>경력:</dt><dd>파이썬 개발자 · 저자 · 강사</dd>

@@ -28,3 +28,21 @@ Jekyll::Hooks.register :posts, :post_convert do |post|
     end
   end
 end
+
+# SEO
+# 1) 글의 thumbnail을 og:image / twitter:image 로 사용 (image를 따로 지정하지 않은 경우)
+# 2) "01", "kotlin-summary-01" 처럼 번호뿐인 이미지 alt를 "글 제목 - 이미지 1"로 바꿔 검색엔진·스크린리더에 의미 전달
+Jekyll::Hooks.register :posts, :pre_render do |post|
+  thumb = post.data["thumbnail"]
+  default_image = post.site.config.dig("logo")
+  if thumb && (post.data["image"].nil? || post.data["image"] == default_image)
+    post.data["image"] = thumb
+  end
+end
+
+Jekyll::Hooks.register :posts, :post_convert do |post|
+  title = post.data["title"].to_s.gsub(/["<>&]/, "")
+  post.content = post.content.gsub(/(<img\b[^>]*\balt=")(?:[\w-]+-)?(\d+)(")/) do
+    "#{Regexp.last_match(1)}#{title} - 이미지 #{Regexp.last_match(2).to_i}#{Regexp.last_match(3)}"
+  end
+end

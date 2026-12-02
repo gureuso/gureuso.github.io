@@ -7,6 +7,7 @@ thumbnail: "/assets/images/kotlin-summary/01.png"
 categories: ["programming"]
 tags: ["java", "kotlin"]
 comments: true
+description: "코틀린 기본 문법을 10분 만에 훑어보는 요약. 변수(var·val), null 처리, 함수, 문자열 템플릿, 조건문·반복문, 클래스·생성자·접근 제한자를 예제로 정리했다."
 ---
 
 ![kotlin-summary-01](/assets/images/kotlin-summary/01.png)
